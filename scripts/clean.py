@@ -44,11 +44,10 @@ diff = end_time - start_time
 
 report = []
 report.append("Итог по выполнению кода")
-report.append("Начало:" + start_time.strftime("%d.%m.%Y %H:%M:%S"))
-report.append("Конец:" + end_time.strftime("%d.%m.%Y %H:%M:%S"))
-report.append("Длился:" + str(diff).split(".")[0] + " (ч:м:с)")
-report.append("")
-report.append("-----------")
+report.append("Начало: " + start_time.strftime("%d.%m.%Y %H:%M:%S"))
+report.append("Конец: " + end_time.strftime("%d.%m.%Y %H:%M:%S"))
+report.append("Длился: " + str(diff).split(".")[0] + " (ч:м:с)")
+report.append(" ")
 for i, item in enumerate(log, 1):
     report.append(f"  {i}. {item}")
 
