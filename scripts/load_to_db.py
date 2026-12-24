@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 import pandas as pd
 from dotenv import load_dotenv
-from sqlalchemy import create_engine, text
+from sqlalchemy import Date, create_engine, inspect, text
 
 load_dotenv()
 
@@ -30,6 +30,7 @@ CSV_PATH = Path("data/clean/swiggy_vs_zomato_enriched_clean.csv")
 
 log = []
 start_time = datetime.datetime.now()
+load_date = start_time.date().isoformat()
 print("Старт:", start_time.strftime("%H:%M:%S"))
 
 if not CSV_PATH.exists():
@@ -37,21 +38,39 @@ if not CSV_PATH.exists():
 
 print("Читаем очищенный CSV файл")
 df = pd.read_csv(CSV_PATH)
+df["load_date"] = load_date
 log.append(f"Прочитан файл {CSV_PATH} ({df.shape[0]} строк, {df.shape[1]} столбцов)")
 print(f"строк: {df.shape[0]}, столбцов: {df.shape[1]}")
 
 print("Загружаем в базу")
 engine = create_engine(connection_string)
-df.to_sql(TABLE, engine, if_exists="replace", index=False)
-log.append(f"Данные загружены в таблицу {TABLE}")
+table_exists = inspect(engine).has_table(TABLE)
+log.append(f"Дата загрузки: {load_date}")
+
+if table_exists:
+    with engine.begin() as conn:
+        deleted = conn.execute(
+            text(f"DELETE FROM {TABLE} WHERE load_date = :d"), {"d": load_date}
+        ).rowcount
+    log.append(f"Удалены старые строки за {load_date}: {deleted}")
+    print(f"Удалены старые строки за {load_date}: {deleted}")
+else:
+    log.append("Данных за сегодня в таблице не было")
+    print("Данных за сегодня в таблице не было")
+
+df.to_sql(TABLE, engine, if_exists="append", index=False, dtype={"load_date": Date()})
+log.append(f"Данные за {load_date} загружены в таблицу {TABLE} ({len(df)} строк)")
+
 
 with engine.connect() as conn:
-    rows = conn.execute(text(f"SELECT COUNT(*) FROM {TABLE}")).scalar_one()
-
+    rows = conn.execute(
+        text(f"SELECT COUNT(*) FROM {TABLE} WHERE load_date = :d"), {"d": load_date}
+    ).scalar_one()
+    total = conn.execute(text(f"SELECT COUNT(*) FROM {TABLE}")).scalar_one()
 if rows != len(df):
     raise RuntimeError(f"Число строк не совпало! В CSV {len(df)}, в базе {rows}")
-log.append(f"Проверка В CSV {len(df)} строк, в базе {rows} строк")
-print("Строк в таблице", rows)
+log.append(f"Проверка за {load_date} в CSV {len(df)} строк, в базе {rows} строк")
+print(f"За {load_date} в таблице {rows} строк (всего в таблице: {total})")
 
 end_time = datetime.datetime.now()
 diff = end_time - start_time

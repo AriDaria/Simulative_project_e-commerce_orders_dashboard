@@ -1,0 +1,16 @@
+Итог по выполнению кода
+Начало: 24.12.2026 13:37:04
+Конец: 24.12.2026 13:37:05
+Длился: 0:00:00 (ч:м:с)
+ 
+  1. Создана папка data/clean
+  2. swiggy_vs_zomato_3000.csv: прочитано 2500 строк
+  3. swiggy_vs_zomato_3000.csv: удалены лишние пробелы
+  4. swiggy_vs_zomato_3000.csv: удалено 0 дублей
+  5. swiggy_vs_zomato_3000.csv: найдено 0 пропусков
+  6. swiggy_vs_zomato_3000.csv: файл сохранен, swiggy_vs_zomato_3000_clean.csv (2500 строк)
+  7. swiggy_vs_zomato_enriched.csv: прочитано 8000 строк
+  8. swiggy_vs_zomato_enriched.csv: удалены лишние пробелы
+  9. swiggy_vs_zomato_enriched.csv: удалено 0 дублей
+  10. swiggy_vs_zomato_enriched.csv: найдено 0 пропусков
+  11. swiggy_vs_zomato_enriched.csv: файл сохранен, swiggy_vs_zomato_enriched_clean.csv (8000 строк)

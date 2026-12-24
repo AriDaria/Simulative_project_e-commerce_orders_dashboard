@@ -1,0 +1,51 @@
+Итог по сравнению файлов
+Время: 24.12.2026 13:53:14
+ 
+Файл A: swiggy_vs_zomato_3000_clean.csv (2500 строк, 41 столбцов)
+Файл B: swiggy_vs_zomato_enriched_clean.csv (8000 строк, 55 столбцов)
+Общих столбцов: 40
+Столбцы только в A: days_operational
+Столбцы только в B: latitude, longitude, top_selling_dish, operating_days_per_week, seating_capacity, customer_sentiment_score, avg_prep_time_minutes, monthly_order_growth_pct, weekend_order_uplift_pct, repeat_customer_pct, online_order_share_pct, seating_capacity_note, loyalty_program, sustainability_packaging_rating, year_established
+Дубликатов id в enriched: 0
+id из 3000 без пары в enriched: 0
+Строк без пары после выравнивания: 0
+Столбцов с различиями: 39
+  restaurant_name: 2500 строк различаются
+  city: 2193 строк различаются
+  locality: 2500 строк различаются
+  restaurant_type: 2091 строк различаются
+  cuisines: 2465 строк различаются
+  distance_from_city_center_km: 2485 строк различаются
+  opening_time: 2076 строк различаются
+  closing_time: 1662 строк различаются
+  swiggy_rating: 2336 строк различаются
+  swiggy_total_reviews: 2500 строк различаются
+  zomato_rating: 2359 строк различаются
+  zomato_total_reviews: 2500 строк различаются
+  average_rating_both_platforms: 2432 строк различаются
+  avg_cost_per_person_inr: 2499 строк различаются
+  price_category: 1862 строк различаются
+  swiggy_delivery_fee_inr: 2473 строк различаются
+  zomato_delivery_fee_inr: 2463 строк различаются
+  swiggy_avg_delivery_time_minutes: 2443 строк различаются
+  zomato_avg_delivery_time_minutes: 2444 строк различаются
+  swiggy_platform_commission_pct: 2480 строк различаются
+  zomato_platform_commission_pct: 2480 строк различаются
+  swiggy_discount_frequency_pct: 2429 строк различаются
+  zomato_discount_frequency_pct: 2411 строк различаются
+  swiggy_estimated_monthly_orders: 2492 строк различаются
+  zomato_estimated_monthly_orders: 2491 строк различаются
+  swiggy_estimated_monthly_revenue_inr: 2500 строк различаются
+  zomato_estimated_monthly_revenue_inr: 2500 строк различаются
+  swiggy_estimated_net_profit_inr: 2500 строк различаются
+  zomato_estimated_net_profit_inr: 2500 строк различаются
+  swiggy_market_share_pct: 2495 строк различаются
+  zomato_market_share_pct: 2495 строк различаются
+  platform_performance_better: 1334 строк различаются
+  amenities: 2500 строк различаются
+  amenities_count: 2125 строк различаются
+  has_own_website: 1224 строк различаются
+  has_own_app: 1270 строк различаются
+  food_license_verified: 1245 строк различаются
+  listing_date: 2498 строк различаются
+  days_listed: 2500 строк различаются

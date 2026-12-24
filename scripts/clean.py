@@ -3,8 +3,10 @@ from pathlib import Path
 import pandas as pd
 
 
-RAW_DIR = Path("data/raw")
-CLEAN_DIR = Path("data/clean")
+BASE_DIR = Path(__file__).resolve().parent.parent
+RAW_DIR = BASE_DIR / "data" / "raw"
+CLEAN_DIR = BASE_DIR / "data" / "clean"
+REPORTS_DIR = BASE_DIR / "reports"
 FILES = [
     "swiggy_vs_zomato_3000.csv",
     "swiggy_vs_zomato_enriched.csv",
@@ -17,6 +19,7 @@ print("Начало:", start_time.strftime("%H:%M:%S"))
 
 CLEAN_DIR.mkdir(exist_ok=True)
 log.append("Создана папка data/clean")
+REPORTS_DIR.mkdir(exist_ok=True)
 
 for name in FILES:
     df = pd.read_csv(RAW_DIR / name)
@@ -54,7 +57,6 @@ for i, item in enumerate(log, 1):
 report_text = "\n".join(report)
 print("\n" + report_text)
 
-with open("data/clean/report.txt", "w", encoding="utf-8") as f:
-    f.write(report_text)
-
-print("\nОтчет сохранен в data/clean/report.txt")
+report_path = REPORTS_DIR / "clean_report.txt"
+report_path.write_text(report_text, encoding="utf-8")
+print(f"\nОтчет сохранен в {report_path}")
