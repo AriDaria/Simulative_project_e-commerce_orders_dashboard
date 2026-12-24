@@ -6,3 +6,4 @@ matplotlib
 seaborn
 kagglehub
 python-dotenv
+psycopg2-binary

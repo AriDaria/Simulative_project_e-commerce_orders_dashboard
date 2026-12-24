@@ -1,0 +1,73 @@
+import datetime
+import os
+from pathlib import Path
+import pandas as pd
+from dotenv import load_dotenv
+from sqlalchemy import create_engine, text
+
+load_dotenv()
+
+host = os.getenv("DB_HOST")
+port = os.getenv("DB_PORT")
+name = os.getenv("DB_NAME")
+user = os.getenv("DB_USER")
+password = os.getenv("DB_PASSWORD")
+
+missing = [
+    var_name for var_name, value in {
+        "DB_HOST": host,
+        "DB_PORT": port,
+        "DB_NAME": name,
+        "DB_USER": user,
+    }.items() if not value
+]
+if missing:
+    raise RuntimeError(f"Проверьте файл .env, нет  {', '.join(missing)} ")
+connection_string = f"postgresql://{user}:{password}@{host}:{port}/{name}"
+
+TABLE = "restaurants"
+CSV_PATH = Path("data/clean/swiggy_vs_zomato_enriched_clean.csv")
+
+log = []
+start_time = datetime.datetime.now()
+print("Старт:", start_time.strftime("%H:%M:%S"))
+
+if not CSV_PATH.exists():
+    raise RuntimeError(f"Файл не найден ({CSV_PATH}). Сначала запустите clean.py")
+
+print("Читаем очищенный CSV файл")
+df = pd.read_csv(CSV_PATH)
+log.append(f"Прочитан файл {CSV_PATH} ({df.shape[0]} строк, {df.shape[1]} столбцов)")
+print(f"строк: {df.shape[0]}, столбцов: {df.shape[1]}")
+
+print("Загружаем в базу")
+engine = create_engine(connection_string)
+df.to_sql(TABLE, engine, if_exists="replace", index=False)
+log.append(f"Данные загружены в таблицу {TABLE}")
+
+with engine.connect() as conn:
+    rows = conn.execute(text(f"SELECT COUNT(*) FROM {TABLE}")).scalar_one()
+
+if rows != len(df):
+    raise RuntimeError(f"Число строк не совпало! В CSV {len(df)}, в базе {rows}")
+log.append(f"Проверка В CSV {len(df)} строк, в базе {rows} строк")
+print("Строк в таблице", rows)
+
+end_time = datetime.datetime.now()
+diff = end_time - start_time
+
+report = []
+report.append("Итог по выполнению кода")
+report.append("Начало:" + start_time.strftime("%d.%m.%Y %H:%M:%S"))
+report.append("Конец:" + end_time.strftime("%d.%m.%Y %H:%M:%S"))
+report.append("Длился:" + str(diff).split(".")[0] + " (ч:м:с)")
+report.append(" ")
+for i, item in enumerate(log, 1):
+    report.append(f"  {i}. {item}")
+
+Path("reports").mkdir(exist_ok=True)
+report_text = "\n".join(report)
+
+print(report_text)
+Path("reports/load_to_db_report.txt").write_text(report_text, encoding="utf-8")
+print("Отчет сохранен в reports/load_to_db_report.txt")
