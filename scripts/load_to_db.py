@@ -23,7 +23,7 @@ missing = [
 ]
 if missing:
     raise RuntimeError(f"Проверьте файл .env, нет  {', '.join(missing)} ")
-connection_string = f"postgresql://{user}:{password}@{host}:{port}/{name}"
+connection_string = f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{name}"
 
 TABLE = "restaurants"
 CSV_PATH = Path("data/clean/swiggy_vs_zomato_enriched_clean.csv")
