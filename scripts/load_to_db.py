@@ -25,7 +25,8 @@ if missing:
     raise RuntimeError(f"Проверьте файл .env, нет  {', '.join(missing)} ")
 connection_string = f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{name}"
 
-TABLE = "restaurants"
+
+TABLE = os.getenv("DB_TABLE", "restaurants_daria")
 CSV_PATH = Path("data/clean/swiggy_vs_zomato_enriched_clean.csv")
 
 log = []
@@ -43,7 +44,7 @@ log.append(f"Прочитан файл {CSV_PATH} ({df.shape[0]} строк, {df
 print(f"строк: {df.shape[0]}, столбцов: {df.shape[1]}")
 
 print("Загружаем в базу")
-engine = create_engine(connection_string)
+engine = create_engine(connection_string, connect_args={"sslmode": "require"})
 table_exists = inspect(engine).has_table(TABLE)
 log.append(f"Дата загрузки: {load_date}")
 
